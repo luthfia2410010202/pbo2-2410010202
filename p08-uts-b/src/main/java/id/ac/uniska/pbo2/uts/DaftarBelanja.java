@@ -2,16 +2,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package id.ac.uniska.pbo2.p08;
+
+// Nama: Luthfia Agustina
+// NPM: 2410010202
+
+package id.ac.uniska.pbo2.uts;
 import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
 import javax.swing.JComponent;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.TableRowSorter;
 /**
- * Nama: Luthfia Agustina
- * NPM: 2410010202
  * @author ACER
  */
 
@@ -38,13 +39,13 @@ public class DaftarBelanja extends javax.swing.JFrame {
         // Enter = tombol Tambah
         getRootPane().setDefaultButton(tambahButton);
 
-        statusLabel.setForeground(Color.RED);
+        errorLabel.setForeground(Color.RED);
         setLocationRelativeTo(null);
         perbaruiRingkasan();
     }
 
     private void tampilkanError(String pesan, JComponent isianSalah) {
-        statusLabel.setText(pesan);
+        errorLabel.setText(pesan);
         isianSalah.requestFocusInWindow();
     }
 
@@ -53,7 +54,7 @@ public class DaftarBelanja extends javax.swing.JFrame {
         hargaField.setText("");
         kategoriCombo.setSelectedIndex(0);
         jumlahSpinner.setValue(1);
-        statusLabel.setText("");
+        errorLabel.setText("");
         namaField.requestFocusInWindow();
     }
 
@@ -61,37 +62,6 @@ public class DaftarBelanja extends javax.swing.JFrame {
         statusLabel.setText("Total " + BarangTableModel.formatRupiah(modelBarang.hitungTotal())
                 + ", diskon " + BarangTableModel.formatRupiah(modelBarang.hitungDiskon())
                 + ", bayar " + BarangTableModel.formatRupiah(modelBarang.hitungBayar()));
-    }
-
-    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        String nama = namaField.getText().trim();
-        if (nama.isEmpty()) {
-            tampilkanError("Nama barang wajib diisi", namaField);
-            return;
-        }
-        if (modelBarang.sudahAda(nama)) {
-            tampilkanError("Barang " + nama + " sudah ada di daftar", namaField);
-            return;
-        }
-
-        String teksHarga = hargaField.getText().trim();
-        if (!teksHarga.matches("\\d{1,8}")
-                || Long.parseLong(teksHarga) < 1
-                || Long.parseLong(teksHarga) > 10_000_000) {
-            tampilkanError("Harga harus angka 1 sampai 10000000", hargaField);
-            return;
-        }
-
-        Kategori kategori = Kategori.dariLabel((String) kategoriCombo.getSelectedItem());
-        int jumlah = (int) jumlahSpinner.getValue();
-
-        modelBarang.tambah(new Barang(nama, kategori, Long.parseLong(teksHarga), jumlah));
-        kosongkanForm();
-        perbaruiRingkasan();
-    }
-
-    private void bersihkanButtonActionPerformed(java.awt.event.ActionEvent evt) {
-        kosongkanForm();
     }
        
 
@@ -119,6 +89,7 @@ public class DaftarBelanja extends javax.swing.JFrame {
         tabelPanel = new javax.swing.JPanel();
         tableScroll = new javax.swing.JScrollPane();
         daftarTable = new javax.swing.JTable();
+        errorLabel = new javax.swing.JLabel();
         bawahPanel = new javax.swing.JPanel();
         tombolPanel = new javax.swing.JPanel();
         tambahButton = new javax.swing.JButton();
@@ -128,10 +99,12 @@ public class DaftarBelanja extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Daftar Belanja");
 
+        formPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
         formPanel.setLayout(new java.awt.BorderLayout(12, 0));
 
         atasPanel.setLayout(new java.awt.BorderLayout());
 
+        labelPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 10));
         labelPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 8));
 
         namaLabel.setLabelFor(namaField);
@@ -158,11 +131,13 @@ public class DaftarBelanja extends javax.swing.JFrame {
         namaField.setColumns(22);
         isianPanel.add(namaField);
 
-        kategoriCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        kategoriCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alat Tulis", "Makanan", "Minuman", "Lainnya" }));
         isianPanel.add(kategoriCombo);
 
         hargaField.setColumns(22);
         isianPanel.add(hargaField);
+
+        jumlahSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
         isianPanel.add(jumlahSpinner);
 
         atasPanel.add(isianPanel, java.awt.BorderLayout.CENTER);
@@ -185,18 +160,24 @@ public class DaftarBelanja extends javax.swing.JFrame {
         tableScroll.setViewportView(daftarTable);
 
         tabelPanel.add(tableScroll, java.awt.BorderLayout.CENTER);
+        tabelPanel.add(errorLabel, java.awt.BorderLayout.PAGE_START);
 
         formPanel.add(tabelPanel, java.awt.BorderLayout.CENTER);
 
         bawahPanel.setLayout(new java.awt.BorderLayout());
 
         tambahButton.setText("Tambah");
+        tambahButton.addActionListener(this::tambahButtonActionPerformed);
         tombolPanel.add(tambahButton);
 
         bersihkanButton.setText("Bersihkan");
+        bersihkanButton.addActionListener(this::bersihkanButtonActionPerformed);
         tombolPanel.add(bersihkanButton);
 
         bawahPanel.add(tombolPanel, java.awt.BorderLayout.PAGE_START);
+
+        statusLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        statusLabel.setText("Total Rp.0, diskon Rp.0, bayar Rp.0");
         bawahPanel.add(statusLabel, java.awt.BorderLayout.CENTER);
 
         formPanel.add(bawahPanel, java.awt.BorderLayout.PAGE_END);
@@ -205,6 +186,37 @@ public class DaftarBelanja extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tambahButtonActionPerformed
+    String nama = namaField.getText().trim();
+        if (nama.isEmpty()) {
+            tampilkanError("Nama barang wajib diisi", namaField);
+            return;
+        }
+        if (modelBarang.sudahAda(nama)) {
+            tampilkanError("Barang " + nama + " sudah ada di daftar", namaField);
+            return;
+        }
+
+        String teksHarga = hargaField.getText().trim();
+        if (!teksHarga.matches("\\d{1,8}")
+                || Long.parseLong(teksHarga) < 1
+                || Long.parseLong(teksHarga) > 10_000_000) {
+            tampilkanError("Harga harus angka 1 sampai 10000000", hargaField);
+            return;
+        }
+
+        Kategori kategori = Kategori.dariLabel((String) kategoriCombo.getSelectedItem());
+        int jumlah = (int) jumlahSpinner.getValue();
+
+        modelBarang.tambah(new Barang(nama, kategori, Long.parseLong(teksHarga), jumlah));
+        kosongkanForm();
+        perbaruiRingkasan();
+    }//GEN-LAST:event_tambahButtonActionPerformed
+
+    private void bersihkanButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bersihkanButtonActionPerformed
+    kosongkanForm();
+    }//GEN-LAST:event_bersihkanButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -236,6 +248,7 @@ FlatLightLaf.setup();
     private javax.swing.JPanel bawahPanel;
     private javax.swing.JButton bersihkanButton;
     private javax.swing.JTable daftarTable;
+    private javax.swing.JLabel errorLabel;
     private javax.swing.JPanel formPanel;
     private javax.swing.JTextField hargaField;
     private javax.swing.JLabel hargaLabel;

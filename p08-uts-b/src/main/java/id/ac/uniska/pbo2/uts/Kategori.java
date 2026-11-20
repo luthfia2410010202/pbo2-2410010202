@@ -2,11 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p08;
+
+// Nama: Luthfia Agustina
+// NPM: 2410010202
+
+package id.ac.uniska.pbo2.uts;
 
 /**
- * Nama: Luthfia Agustina
- * NPM: 2410010202
  * @author ACER
  */
 public enum Kategori {
