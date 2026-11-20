@@ -171,71 +171,71 @@ public class AplikasiKontak extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tambahButtonActionPerformed
+    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {                                             
         {//GEN-FIRST:event_tambahButtonActionPerformed 
     tambah(); 
 }//GEN-LAST:event_tambahButtonActionPerformed 
-    }//GEN-LAST:event_tambahButtonActionPerformed
+    }                                            
 
-    private void tambahItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tambahItemActionPerformed
-         {//GEN-FIRST:event_tambahItemActionPerformed 
+    private void tambahItemActionPerformed(java.awt.event.ActionEvent evt) {                                           
+         {                                            
     tambah(); 
-}//GEN-LAST:event_tambahItemActionPerformed
-    }//GEN-LAST:event_tambahItemActionPerformed
+}                                          
+    }                                          
 
-    private void ubahButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ubahButtonActionPerformed
-         {//GEN-FIRST:event_ubahButtonActionPerformed 
+    private void ubahButtonActionPerformed(java.awt.event.ActionEvent evt) {                                           
+         {                                            
     ubah(); 
-}//GEN-LAST:event_ubahButtonActionPerformed
-    }//GEN-LAST:event_ubahButtonActionPerformed
+}                                          
+    }                                          
 
-    private void ubahItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ubahItemActionPerformed
+    private void ubahItemActionPerformed(java.awt.event.ActionEvent evt) {                                         
         {//GEN-FIRST:event_ubahItemActionPerformed 
     ubah(); 
 }//GEN-LAST:event_ubahItemActionPerformed 
-    }//GEN-LAST:event_ubahItemActionPerformed
+    }                                        
 
-    private void hapusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hapusButtonActionPerformed
-         {//GEN-FIRST:event_hapusButtonActionPerformed 
+    private void hapusButtonActionPerformed(java.awt.event.ActionEvent evt) {                                            
+         {                                             
     hapus(); 
-}//GEN-LAST:event_hapusButtonActionPerformed
-    }//GEN-LAST:event_hapusButtonActionPerformed
+}                                           
+    }                                           
 
-    private void hapusItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hapusItemActionPerformed
+    private void hapusItemActionPerformed(java.awt.event.ActionEvent evt) {                                          
         {//GEN-FIRST:event_hapusItemActionPerformed 
     hapus(); 
 }//GEN-LAST:event_hapusItemActionPerformed 
-    }//GEN-LAST:event_hapusItemActionPerformed
+    }                                         
 
-    private void cariFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cariFieldKeyReleased
-        {//GEN-FIRST:event_cariFieldKeyReleased 
+    private void cariFieldKeyReleased(java.awt.event.KeyEvent evt) {                                      
+        {                                       
     // Isi tabel disaring setiap tombol keyboard dilepas 
     saring(); 
-}//GEN-LAST:event_cariFieldKeyReleased
-    }//GEN-LAST:event_cariFieldKeyReleased
+}                                     
+    }                                     
 
-    private void kontakTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_kontakTableMouseClicked
+    private void kontakTableMouseClicked(java.awt.event.MouseEvent evt) {                                         
         {//GEN-FIRST:event_kontakTableMouseClicked 
     // Klik dua kali pada baris untuk mengubah kontak 
     if (evt.getClickCount() == 2 && kontakTable.getSelectedRow() >= 0) { 
         ubah(); 
     } 
 }//GEN-LAST:event_kontakTableMouseClicked 
-    }//GEN-LAST:event_kontakTableMouseClicked
+    }                                        
 
-    private void keluarItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_keluarItemActionPerformed
+    private void keluarItemActionPerformed(java.awt.event.ActionEvent evt) {                                           
         {//GEN-FIRST:event_keluarItemActionPerformed 
     dispose(); 
 }//GEN-LAST:event_keluarItemActionPerformed 
-    }//GEN-LAST:event_keluarItemActionPerformed
+    }                                          
 
-    private void tentangItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tentangItemActionPerformed
+    private void tentangItemActionPerformed(java.awt.event.ActionEvent evt) {                                            
         {//GEN-FIRST:event_tentangItemActionPerformed 
     JOptionPane.showMessageDialog(this, 
             "Daftar Kontak\nMini proyek Pertemuan 7 PBO 2", "Tentang", 
             JOptionPane.INFORMATION_MESSAGE); 
 }//GEN-LAST:event_tentangItemActionPerformed 
-    }//GEN-LAST:event_tentangItemActionPerformed
+    }                                           
   
 private void isiContoh() { 
     model.tambah(new Kontak("Siti Rahmah", "081234567890", "siti@contoh.com", 
