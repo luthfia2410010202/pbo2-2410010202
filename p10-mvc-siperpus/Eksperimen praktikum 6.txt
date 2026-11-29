@@ -1,0 +1,9 @@
+1. Tabel jadi kosong, status dibawah menjadi "Menampilkan 0 buku", tombol ubah dan hapus jadi nonaktif. Kelas yang diubah hanya AplikasiBuku.
+
+2. Pesan kesalahan muncul "Kode PBO-001 sudah dipakai buku lain." klik OK maka dialog terbuka lagi dengan isian sebelumnya masih terisi.
+
+3. kelas yg harus di impor adalah Buku.Dao. Hal ini melanggar pola MVC karena view menjadi tahu dan memanggil penyimpanan data secara langsung. Seharusnya view hanya menampilkan data dan menerima aksi pengguna, sedangkan pemanggilan DAO dilakukan oleh controller.
+
+4. Kelas yg gagal adalah BukuDaoMemori, karena BukuDaoMemori mengimplementasikan BukuDao, sehingga wajib diimplementasikan seluruh method yang ada pada interface tersebut, sedangkan stokHabis() belum dibuat. Kelas controller dan view tidak terpengaruh karena hanya bergantung pada interface.
+
+5. kelas yang perlu diubah agar tombol cetak berfungsi adalah BukuController, karena dengan memasang listener pada tombol tersebut melalui getter di PanelBuku. Hal ini tidak dilakukan di PanelBuku karena view hanya bertugas menyusun dan menampilkan komponen, sedangkan logika aksi pengguna menjadi tanggung jawab controller.
