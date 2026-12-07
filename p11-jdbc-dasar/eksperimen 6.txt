@@ -1,0 +1,7 @@
+1. Muncul pesan Koneksi gagal: ... dengan isi seperti Communications link failure.
+
+2. Terjadi IllegalStateException dengan pesan "File config.properties tidak ditemukan. Salin config.example.properties menjadi config.properties." Exception ini dilempar dari method bacaKonfigurasi() di KoneksiDatabase, yang dipanggil oleh buka(). Karena bukan SQLException, exception ini tidak tertangkap oleh catch di UjiKoneksi, sehingga program berhenti dengan stack trace.
+
+3. INSERT ditolak karena kode PBO-001 sudah dipakai buku lain. Constraint yang bekerja adalah UNIQUE pada kolom kode di tabel buku. MySQL melempar error Duplicate entry 'PBO-001' for key 'buku.kode'.
+
+4. Parameter ? pada query tidak punya nilai. Saat executeQuery() dipanggil, terjadi SQLException dengan pesan "No value specified for parameter 1". Pencarian tidak jalan sama sekali, karena PreparedStatement butuh semua parameter terisi sebelum dieksekusi.
