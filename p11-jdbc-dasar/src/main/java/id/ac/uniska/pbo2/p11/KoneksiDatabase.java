@@ -32,7 +32,6 @@ public final class KoneksiDatabase {
     String url = konfigurasi.getProperty("db.url").trim();
     String user = konfigurasi.getProperty("db.user").trim();
     String password = konfigurasi.getProperty("db.password", "").trim();
-    System.out.println("DEBUG user=[" + user + "] url=[" + url + "]");
     return DriverManager.getConnection(url, user, password);
 }
     
