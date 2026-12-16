@@ -89,6 +89,34 @@ public class PeminjamanService {
         LOG.info(() -> "Peminjaman " + peminjamanId + " selesai, denda " + denda); 
         return denda; 
     } 
+    
+    /** Menambah 7 hari pada jatuh tempo. Hanya boleh sekali, dan tidak untuk
+ *  peminjaman yang sudah terlambat atau sudah dikembalikan. */
+public Peminjaman perpanjang(int peminjamanId, LocalDate tanggal)
+        throws AturanPeminjamanException {
+    Peminjaman p = peminjamanDao.cariId(peminjamanId);
+    if (p == null) {
+        throw new AturanPeminjamanException("Data peminjaman tidak ditemukan.");
+    }
+    if (p.sudahKembali()) {
+        throw new AturanPeminjamanException(
+                "Buku sudah dikembalikan, peminjaman tidak dapat diperpanjang.");
+    }
+    if (tanggal.isAfter(p.jatuhTempo())) {
+        throw new AturanPeminjamanException(
+                "Peminjaman sudah melewati jatuh tempo. Kembalikan buku terlebih dahulu.");
+    }
+    long lamaPinjam = ChronoUnit.DAYS.between(p.tanggalPinjam(), p.jatuhTempo());
+    if (lamaPinjam > LAMA_PINJAM_HARI) {
+        throw new AturanPeminjamanException(
+                "Peminjaman ini sudah pernah diperpanjang satu kali.");
+    }
+    Peminjaman baru = new Peminjaman(p.id(), p.anggotaId(), p.bukuId(), p.tanggalPinjam(),
+            p.jatuhTempo().plusDays(LAMA_PINJAM_HARI), p.tanggalKembali(), p.denda());
+    peminjamanDao.ubah(baru);
+    LOG.info(() -> "Peminjaman " + peminjamanId + " diperpanjang sampai " + baru.jatuhTempo());
+    return baru;
+}
   
     /** Denda Rp1.000 untuk setiap hari keterlambatan setelah jatuh tempo. */ 
     public static long hitungDenda(LocalDate jatuhTempo, LocalDate tanggalKembali) { 
