@@ -1,0 +1,77 @@
+1. DENDA_PER_HARI diubah dari 1000 menjadi 2000
+Failures:
+  PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat:141 expected: <1000> but was: <2000>
+  PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat:141 expected: <5000> but was: <10000>
+  PeminjamanServiceTest.kembaliTerlambatDikenaiDenda:110 expected: <3000> but was: <6000>
+
+Tests run: 12, Failures: 3, Errors: 0, Skipped: 0
+
+Penyebab: test mengharapkan denda Rp1.000 per hari, tetapi kode menghitung Rp2.000 per hari, sehingga semua hasil jadi dua kali lipat.
+
+
+2. di method hitungDenda (PeminjamanService.java),
+Math.max(0, hariTerlambat) * DENDA_PER_HARI diganti menjadi hariTerlambat * DENDA_PER_HARI
+
+Test yang gagal beserta pesannya:
+Failures:
+  PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat:141 expected: <0> but was: <-2000>
+
+Tests run: 12, Failures: 1, Errors: 0, Skipped: 0
+
+Penyebab: test hitungDendaSesuaiHariTerlambat punya kasus "-2, 0", yaitu buku
+dikembalikan 2 hari SEBELUM jatuh tempo, dan harapannya denda 0. Setelah Math.max
+dihapus, selisih hari bernilai -2, lalu dikali 1000 sehingga denda menjadi -2000
+(negatif).
+
+Arti: kegagalan ini menunjukkan aturan "tidak ada denda jika dikembalikan tepat
+waktu atau lebih awal" rusak. Math.max(0, ...) berfungsi memastikan denda tidak
+pernah negatif.
+
+
+3. di method kembalikan (PeminjamanService.java), pemeriksaan
+if (peminjaman.sudahKembali()) { throw ... } dijadikan komentar.
+
+Test yang gagal beserta pesannya:
+Failures:
+  PeminjamanServiceTest.kembalikanDuaKaliDitolak:120 Expected id.ac.uniska.pbo2.siperpus.service.AturanPeminjamanException to be thrown, but nothing was thrown.
+
+Tests run: 12, Failures: 1, Errors: 0, Skipped: 0
+
+Penyebab: test memanggil kembalikan dua kali untuk peminjaman yang sama dan
+mengharapkan pengembalian kedua ditolak dengan AturanPeminjamanException.
+Karena pemeriksaan sudahKembali() dikomentari, pengembalian kedua lolos tanpa
+exception, sehingga assertThrows gagal.
+
+Arti: tanpa pemeriksaan itu, satu peminjaman bisa dikembalikan berkali-kali dan
+stok buku bertambah setiap kali, jadi stok tidak lagi sesuai kenyataan.
+
+
+4. di PeminjamanServiceTest.java, anotasi @BeforeEach pada method
+siapkanData() dihapus.
+
+Test yang gagal beserta pesannya:
+Failures:
+  PeminjamanServiceTest.pinjamDitolakJikaAnggotaTidakAda:87 Unexpected exception type thrown, expected: <AturanPeminjamanException> but was: <java.lang.NullPointerException>
+Errors:
+  PeminjamanServiceTest.kembaliTepatWaktu:94 NullPointer ... because "this.anggota" is null
+  PeminjamanServiceTest.kembaliTerlambatDikenaiDenda:106 NullPointer ... because "this.anggota" is null
+  PeminjamanServiceTest.kembalikanDuaKaliDitolak:117 NullPointer ... because "this.anggota" is null
+  PeminjamanServiceTest.pinjamDitolakJikaMencapaiBatas:75 NullPointer ... because "this.bukuDao" is null
+  PeminjamanServiceTest.pinjamDitolakJikaStokHabis:65 NullPointer ... because "this.buku" is null
+  PeminjamanServiceTest.pinjamMengurangiStokDanMenetapkanJatuhTempo:55 NullPointer ... because "this.anggota" is null
+  PeminjamanServiceTest.tanggalKembaliSebelumPinjamDitolak:128 NullPointer ... because "this.anggota" is null
+
+Tests run: 12, Failures: 1, Errors: 7, Skipped: 0
+
+Penyebab: tanpa @BeforeEach, JUnit tidak memanggil siapkanData() sebelum tiap
+test. Field bukuDao, service, buku, dan anggota tidak pernah dibuat sehingga
+bernilai null, dan setiap test yang memakainya melempar NullPointerException.
+Empat test hitungDenda tetap lulus karena hitungDenda adalah method static
+yang tidak memakai field tersebut.
+
+Perbedaan: pinjamDitolakJikaAnggotaTidakAda berstatus failure (bukan error)
+karena NullPointerException terjadi di dalam assertThrows, sehingga tipe
+exception-nya tidak sesuai harapan. Tujuh test lain berstatus error karena
+NullPointerException terjadi di luar assertion.
+
+Arti: @BeforeEach menjamin setiap test mulai dari data yang sama dan siap pakai.
