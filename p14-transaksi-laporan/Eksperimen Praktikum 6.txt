@@ -1,0 +1,12 @@
+1. Setelah IS NULL diganti = NULL, tabel di halaman Peminjaman kosong (0 buku belum dikembalikan), padahal di database ada peminjaman yang belum dikembalikan. Penyebabnya, di SQL nilai NULL berarti "tidak diketahui", sehingga perbandingan = NULL tidak pernah bernilai benar dan tidak ada baris yang cocok. Untuk memeriksa NULL harus memakai IS NULL.
+
+2. Anggota Siti Rahmah dipinjamkan buku berkali-kali. Ada dua penolakan yang muncul:
+
+(1) Saat meminjam BD-001 Sistem Basis Data setelah stoknya habis (stok 0), muncul peringatan: "Stok buku 'Sistem Basis Data' sedang habis."
+(2) Saat Siti Rahmah sudah memegang 3 buku aktif lalu meminjam buku lain (GIT-001), muncul peringatan: "Siti Rahmah sudah meminjam 3 buku. Kembalikan salah satu buku terlebih dahulu."
+
+Kedua pesan dihasilkan oleh kelas PeminjamanService (aturan bisnis stok dan batas pinjam 3 buku), dengan melempar AturanPeminjamanException. PeminjamanController menangkapnya lalu menampilkannya lewat tampilkanPeringatan. Aturan ada di service, bukan di view, sehingga bisa diuji dengan unit test.
+
+3. Buku PBO-001 (Core Java Fundamentals) yang dipinjam Nur Aisyah dikembalikan pada 20/12/2026, padahal jatuh temponya 12/09/2026. Aplikasi mencatat denda Rp99.000 (terlambat 99 hari). Setelah itu, pada tab Buku stok PBO-001 berubah dari 2 menjadi 3 tanpa ada tombol yang ditekan di tab tersebut.
+
+Stok langsung berubah karena PeminjamanService.kembalikan menambah stok buku di database saat pengembalian dicatat. Tab Buku juga selalu memuat ulang datanya setiap dibuka: JendelaUtama memiliki event stateChanged pada tab, yang menjalankan BukuController.segarkan(), sehingga data stok terbaru dari database langsung tampil.
