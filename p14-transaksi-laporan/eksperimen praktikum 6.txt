@@ -1,0 +1,9 @@
+1. Di p12 datanya tetap ada karena tersimpan di MySQL. Di p10 datanya hilang karena hanya disimpan di List dalam memori.
+
+2. pesan yang muncul. Penyebabnya, PBO-001 sudah punya riwayat di tabel peminjaman, dan foreign key menolak penghapusannya. MySQL melempar SQLIntegrityConstraintViolationException, lalu BukuDaoJdbc.hapus() membungkusnya jadi DataAksesException dengan pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman". Controller menangkapnya di jalankan() dan view menampilkannya.
+
+3. pesan error di dialog "Data buku gagal dibaca" beserta detail Communications link failure.
+
+4. judul berubah di tabel. Alasannya, setiap kali Cari, DAO membuka koneksi baru dan menjalankan SELECT lagi, jadi data yang dibaca selalu yang terbaru dari database, bukan salinan di memori aplikasi.
+
+5. ya, aplikasi tetap berjalan karena BukuDaoMemori tidak memakai database sama sekali. Ini membuktikan view dan controller tidak bergantung pada implementasi DAO, cukup mengenal interface BukuDao.
