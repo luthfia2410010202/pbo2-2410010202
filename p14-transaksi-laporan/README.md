@@ -1,5 +1,11 @@
 ### Jawaban eksperimen
-[Praktikum 6](eksperimen%20praktikum%206.txt)
+[Praktikum 6](Eksperimen%20Praktikum%206.txt)
+[Tugas 2](Eksperimen%20Tugas%202.txt)
+
+### Tangkapan layar (screenshot) Test Results 
+![Tangkapan layar (screenshot) Test Results dengan 39 test lulus](Tangkapan%20layar%20(screenshot)%20Test%30Result%20dengan%2039(43)%20test%20lulus.png)
+Hasil: 43 test lulus, 0 gagal (BUILD SUCCESS).
+Modul menyebut 39 test. Selisih 4 test berasal dari PerpanjanganTest (tambahan dari pekerjaan Pertemuan 13). Seluruh test yang diminta modul lulus.
 
 ### Deklarasi penggunaan AI
-Saya memakai Claude untuk membantu memperbaiki masalah penyiapan proyek di NetBeans (nama proyek, letak package, dan dependency di pom.xml), menelusuri galat Access denied saat koneksi ke MySQL, dan menjelaskan perintah Git. Claude juga menyarankan perbaikan pada Database.java, yaitu menambah .trim() pada method buka() seperti p11 juga begitu, yang saya terapkan dan uji sampai aplikasi dapat membaca data dari MySQL.
+Dalam pengerjaan proyek ini, saya menggunakan Claude (Anthropic) sebagai alat bantu. Claude digunakan untuk menjelaskan langkah pengerjaan modul dan membantu membaca pesan error, misalnya error config.properties, MySQL yang belum hidup, dan karakter BOM pada EksporCsv. Claude juga digunakan untuk merapikan kode dari modul agar aman disalin dari PDF. Selain itu, Claude menuliskan kode yang tidak disediakan di modul maupun Bahan Kode 14, yaitu AnggotaDaoJdbc, RekapBuku, LaporanDao, BarisLaporanTableModel, RupiahRenderer, serta method pendukung pada PanelPeminjaman dan PanelLaporan. Claude turut membantu merapikan kalimat jawaban eksperimen. Seluruh kode telah saya jalankan, uji, dan periksa sendiri pada proyek ini.
