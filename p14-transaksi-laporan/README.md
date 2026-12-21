@@ -1,10 +1,13 @@
 ### Jawaban eksperimen
 [Praktikum 6](Eksperimen%20Praktikum%206.txt)
+
 [Tugas 2](Eksperimen%20Tugas%202.txt)
 
 ### Tangkapan layar (screenshot) Test Results 
 ![Tangkapan layar (screenshot) Test Results dengan 39 test lulus](Tangkapan%20layar%20(screenshot)%20Test%30Result%20dengan%2039(43)%20test%20lulus.png)
+
 Hasil: 43 test lulus, 0 gagal (BUILD SUCCESS).
+
 Modul menyebut 39 test. Selisih 4 test berasal dari PerpanjanganTest (tambahan dari pekerjaan Pertemuan 13). Seluruh test yang diminta modul lulus.
 
 ### Deklarasi penggunaan AI
