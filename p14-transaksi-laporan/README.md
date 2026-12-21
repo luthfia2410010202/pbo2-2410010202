@@ -4,7 +4,7 @@
 [Tugas 2](Eksperimen%20Tugas%202.txt)
 
 ### Tangkapan layar (screenshot) Test Results 
-![Tangkapan layar (screenshot) Test Results dengan 39 test lulus](Tangkapan%20layar%20(screenshot)%20Test%30Result%20dengan%2039(43)%20test%20lulus.png)
+![Tangkapan layar (screenshot) Test Results dengan 39 test lulus](Tangkapan%20layar%20(screenshot)%20Test%30Results%20dengan%2039(43)%20test%20lulus.png)
 
 Hasil: 43 test lulus, 0 gagal (BUILD SUCCESS).
 
